@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kafe Ajaib - Pesan & Gimmick</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdfaf6;
+      color: #4a3b32;
+    }
+    header {
+      background: #6f4e37;
+      color: #fdfaf6;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    nav a {
+      color: #fdfaf6;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #e6c27a;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .hero button {
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      background: #e6c27a;
+      border: none;
+      border-radius: 30px;
+      color: #4a3b32;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .hero button:hover {
+      background: #d4a94e;
+    }
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #6f4e37;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .menu-card .info {
+      padding: 1rem;
+    }
+    .menu-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .menu-card p {
+      font-size: 0.9rem;
+      color: #7a6a5d;
+      margin-bottom: 0.8rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #6f4e37;
+      font-size: 1.2rem;
+    }
+    .menu-card button {
+      display: block;
+      width: 100%;
+      padding: 0.6rem;
+      background: #6f4e37;
+      color: white;
+      border: none;
+      border-radius: 0 0 12px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .menu-card button:hover {
+      background: #5a3e2b;
+    }
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      max-width: 90%;
+      height: 100vh;
+      background: white;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+      transition: right 0.4s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-sidebar.open {
+      right: 0;
+    }
+    .cart-header {
+      background: #6f4e37;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-footer {
+      padding: 1rem;
+      border-top: 1px solid #eee;
+    }
+    .total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .btn-order {
+      display: block;
+      width: 100%;
+      padding: 0.8rem;
+      background: #e6c27a;
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-order:hover {
+      background: #d4a94e;
+    }
+    /* Payment Page */
+    .payment-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .payment-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+    }
+    .wheel-container {
+      margin: 1rem 0;
+    }
+    canvas {
+      max-width: 100%;
+    }
+    .btn-spin, .btn-pay {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-spin {
+      background: #e6c27a;
+      color: #4a3b32;
+    }
+    .btn-pay {
+      background: #6f4e37;
+      color: white;
+    }
+    .btn-spin:hover { background: #d4a94e; }
+    .btn-pay:hover { background: #5a3e2b; }
+    .result-message {
+      font-weight: 600;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+    .success-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+    }
+    .success-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+    }
+    .success-box h2 {
+      color: #6f4e37;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">☕ Kafe Ajaib</div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#" id="cartLink">Keranjang (<span id="cartCount">0</span>)</a>
+      <a href="#about">Tentang</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Racikan Ajaib,<br>Hari Bahagia</h1>
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Lihat Menu</button>
+  </div>
+
+  <section id="menu">
+    <h2>Menu Kami</h2>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="about">
+    <h2>Tentang Kami</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">Kafe Ajaib hadir sejak 2024 dengan racikan spesial dan suasana magis. Setiap tegukan membawa cerita, setiap gigitan penuh cinta.</p>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <button id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total">Total: Rp <span id="cartTotal">0</span></div>
+      <button class="btn-order" id="orderBtn">Pesan Sekarang</button>
+    </div>
+  </div>
+
+  <!-- Payment Page with Spin Wheel -->
+  <div class="payment-page" id="paymentPage">
+    <div class="payment-content">
+      <h3>Wheel of Fortune Pembayaran</h3>
+      <p>Putar roda untuk dapatkan kejutan!</p>
+      <div class="wheel-container">
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+      <button class="btn-spin" id="spinBtn">Putar Roda</button>
+      <div class="result-message" id="resultMsg"></div>
+      <div>Total setelah diskon: Rp <span id="finalTotal">0</span></div>
+      <button class="btn-pay" id="payBtn" disabled>Bayar Sekarang</button>
+      <button class="btn-pay" style="background:#aaa;" id="closePayment">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Success Page -->
+  <div class="success-page" id="successPage">
+    <div class="success-box">
+      <h2>🎉 Pesanan Berhasil!</h2>
+      <p id="successMessage"></p>
+      <button class="btn-pay" id="closeSuccess">Kembali</button>
+    </div>
+  </div>
+
+  <script>
+    // Data Menu
+    const menuItems = [
+      { id: 1, name: 'Kopi Susu Ajaib', desc: 'Kopi susu gula aren dengan sentuhan karamel.', price: 28000, img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+      { id: 2, name: 'Latte Senyum', desc: 'Espresso lembut, susu hangat, dan foam hati.', price: 32000, img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+      { id: 3, name: 'Teh Melati Menari', desc: 'Teh melati wangi dengan madu bunga.', price: 22000, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+      { id: 4, name: 'Cokelat Hangat Pelangi', desc: 'Cokelat Belgia dengan marshmallow warna-warni.', price: 35000, img: 'https://images.unsplash.com/photo-1542990253-a781e04c0082?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+      { id: 5, name: 'Kue Cubit Cinta', desc: 'Kue cubit lembut topping keju dan meses.', price: 18000, img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+      { id: 6, name: 'Croissant Mentega', desc: 'Croissant lapis mentega Prancis.', price: 25000, img: 'https://images.unsplash.com/photo-1555507036-ab1f4038028a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    let cart = [];
+
+    // Render Menu
+    const menuGrid = document.getElementById('menuGrid');
+    menuItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <div class="info">
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="price">Rp ${item.price.toLocaleString('id-ID')}</div>
+        </div>
+        <button data-id="${item.id}">Tambah ke Keranjang</button>
+      `;
+      menuGrid.appendChild(card);
+    });
+
+    // Add to cart
+    document.querySelectorAll('.menu-card button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(e.target.dataset.id);
+        const existing = cart.find(item => item.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          const menuItem = menuItems.find(m => m.id === id);
+          cart.push({ ...menuItem, qty: 1 });
+        }
+        updateCart();
+      });
+    });
+
+    // Cart sidebar
+    const cartSidebar = document.getElementById('cartSidebar');
+    document.getElementById('cartLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      cartSidebar.classList.toggle('open');
+    });
+    document.getElementById('closeCart').addEventListener('click', () => {
+      cartSidebar.classList.remove('open');
+    });
+
+    function updateCart() {
+      const cartItemsDiv = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+      cartItemsDiv.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <span>${item.name} x${item.qty}</span>
+          <span>Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
+        `;
+        cartItemsDiv.appendChild(div);
+      });
+      cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      cartTotal.textContent = total.toLocaleString('id-ID');
+    }
+
+    // Order button
+    document.getElementById('orderBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Keranjang masih kosong!');
+        return;
+      }
+      cartSidebar.classList.remove('open');
+      document.getElementById('finalTotal').textContent = cart.reduce((s,i) => s + i.price * i.qty, 0).toLocaleString('id-ID');
+      document.getElementById('paymentPage').style.display = 'flex';
+      drawWheel(); // draw wheel on open
+      document.getElementById('resultMsg').textContent = '';
+      document.getElementById('payBtn').disabled = true;
+    });
+
+    // Close payment
+    document.getElementById('closePayment').addEventListener('click', () => {
+      document.getElementById('paymentPage').style.display = 'none';
+    });
+
+    // Wheel of Fortune
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const segments = [
+      { label: '0%', value: 0, color: '#FFD700' },
+      { label: '10%', value: 10, color: '#FFA500' },
+      { label: '20%', value: 20, color: '#FF6347' },
+      { label: '50%', value: 50, color: '#32CD32' },
+      { label: 'Gratis Minuman', value: 'free_drink', color: '#1E90FF' },
+      { label: 'Bayar dgn Pujian', value: 'compliment', color: '#FF69B4' }
+    ];
+    let currentAngle = 0;
+    let spinning = false;
+    let selectedSegment = null;
+
+    function drawWheel() {
+      const centerX = canvas.width/2;
+      const centerY = canvas.height/2;
+      const radius = 130;
+      const angleStep = (2 * Math.PI) / segments.length;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for (let i = 0; i < segments.length; i++) {
+        const startAngle = i * angleStep + currentAngle;
+        const endAngle = startAngle + angleStep;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = segments[i].color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Text
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(startAngle + angleStep/2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#000";
+        ctx.font = "bold 12px Poppins";
+        ctx.fillText(segments[i].label, radius - 15, 5);
+        ctx.restore();
+      }
+      // center circle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 25, 0, 2*Math.PI);
+      ctx.fillStyle = '#6f4e37';
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 16px Poppins';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SPIN', centerX, centerY);
+    }
+
+    drawWheel();
+
+    document.getElementById('spinBtn').addEventListener('click', () => {
+      if (spinning) return;
+      if (cart.length === 0) return;
+      spinning = true;
+      document.getElementById('payBtn').disabled = true;
+      const spinDuration = 3000;
+      const totalSpin = Math.floor(Math.random() * 5 + 5) * (2 * Math.PI); // 5-9 full rotations
+      const targetAngle = currentAngle + totalSpin;
+      const start = Date.now();
+      function animate() {
+        const now = Date.now();
+        const elapsed = now - start;
+        if (elapsed < spinDuration) {
+          const progress = elapsed / spinDuration;
+          const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+          currentAngle = (targetAngle * eased) % (2 * Math.PI);
+          drawWheel();
+          requestAnimationFrame(animate);
+        } else {
+          currentAngle = targetAngle % (2 * Math.PI);
+          drawWheel();
+          // Determine selected segment
+          const angleStep = (2 * Math.PI) / segments.length;
+          const normalizedAngle = (2 * Math.PI - (currentAngle % (2 * Math.PI))) % (2 * Math.PI);
+          const index = Math.floor(normalizedAngle / angleStep) % segments.length;
+          selectedSegment = segments[index];
+          document.getElementById('resultMsg').textContent = `Hasil: ${selectedSegment.label}`;
+          let total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+          if (typeof selectedSegment.value === 'number') {
+            total = total - (total * selectedSegment.value / 100);
+          } else if (selectedSegment.value === 'free_drink') {
+            // gratis minuman termurah di keranjang
+            const drinkPrices = cart.filter(i => i.name.toLowerCase().includes('kopi') || i.name.toLowerCase().includes('teh') || i.name.toLowerCase().includes('cokelat')).map(i => i.price);
+            if (drinkPrices.length > 0) {
+              total -= Math.min(...drinkPrices);
+            }
+          } else if (selectedSegment.value === 'compliment') {
+            total = 0; // bayar dengan pujian
+          }
+          document.getElementById('finalTotal').textContent = Math.max(0, total).toLocaleString('id-ID');
+          document.getElementById('payBtn').disabled = false;
+          spinning = false;
+        }
+      }
+      requestAnimationFrame(animate);
+    });
+
+    // Pay button
+    document.getElementById('payBtn').addEventListener('click', () => {
+      document.getElementById('paymentPage').style.display = 'none';
+      const msgEl = document.getElementById('successMessage');
+      if (selectedSegment && selectedSegment.value === 'compliment') {
+        msgEl.textContent = 'Kamu membayar dengan pujian: "Kamu luar biasa!" ☺️ Pesanan tetap diproses.';
+      } else if (selectedSegment && selectedSegment.value === 'free_drink') {
+        msgEl.textContent = 'Kamu dapat gratis minuman! Pesanan tetap berjalan.';
+      } else {
+        msgEl.textContent = `Pembayaran berhasil dengan potongan ${selectedSegment ? selectedSegment.label : '0%'}. Terima kasih!`;
+      }
+      document.getElementById('successPage').style.display = 'flex';
+      cart = [];
+      updateCart();
+    });
+
+    document.getElementById('closeSuccess').addEventListener('click', () => {
+      document.getElementById('successPage').style.display = 'none';
+    });
+
+    // Close payment/success on outside click
+    window.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('paymentPage')) {
+        document.getElementById('paymentPage').style.display = 'none';
+      }
+      if (e.target === document.getElementById('successPage')) {
+        document.getElementById('successPage').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
